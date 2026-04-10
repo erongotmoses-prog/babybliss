@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - BabyBliss</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+.shop-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+.product-card {
+    background: white;
+    border-radius: 15px;
+    border: 2px solid #2ecc71;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+.product-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    background: #f5f5f5;
+    display: block;
+}
+.product-info    { padding: 20px; }
+.product-title   { font-size: 18px; margin-bottom: 10px; color: #2c3e50; font-weight: bold; }
+.product-price   { font-size: 24px; font-weight: bold; color: #e74c3c; margin: 10px 0; }
+.product-sku     { color: #7f8c8d; font-size: 12px; margin-bottom: 10px; }
+.add-to-cart-btn {
+    width: 100%;
+    padding: 12px;
+    background: #2ecc71;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+.add-to-cart-btn:hover    { background: #27ae60; transform: scale(1.02); }
+.add-to-cart-btn:disabled { background: #95a5a6; cursor: not-allowed; transform: none; }
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #2ecc71;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    z-index: 9999;
+    font-weight: bold;
+    animation: slideIn 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.notification.error { background: #e74c3c; }
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to   { transform: translateX(0);    opacity: 1; }
+}
+</style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            Free shipping on orders over 100,000 UGX! 🎉
+        </div>
+        <div class="header-main">
+            <a href="index.html" class="logo">Baby<span>Bliss</span></a>
+            
+            <form class="search-bar" action="shop.html" method="GET">
+                <input type="text" name="search" placeholder="Search for baby products...">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </form>
+            
+            <div class="header-icons" style="display:flex; gap:20px; align-items:center;">
+                <a href="wishlist.html" style="text-decoration:none; color:inherit;">
+                    <i class="fas fa-heart" style="font-size:24px;"></i>
+                </a>
+
+                <div class="cart-icon" onclick="window.location.href='cart.html'"
+                     style="position:relative; cursor:pointer;">
+                    <i class="fas fa-shopping-cart" style="font-size:24px;"></i>
+                    <span class="cart-count" id="cartCount"
+                          style="display:none; position:absolute; top:-8px; right:-8px;
+                                 background:#e74c3c; color:white; border-radius:50%;
+                                 width:20px; height:20px; font-size:11px; font-weight:bold;
+                                 align-items:center; justify-content:center;">0</span>
+                </div>
+
+            </div>
+        </div>
+        
+        <nav class="nav-menu">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="new-arrivals.html">New Arrivals</a></li>
+                <li><a href="best-sellers.html">Best Sellers</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="faqs.html">FAQs</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+<div class="shop-container">
+    <h1><i class="fas fa-store"></i> Our Products</h1>
+    <p>Discover our collection of high-quality baby products</p>
+
+    <div class="products-grid">
+        <div class="product-card">
+            <img src="images/clothing/Newborn Cotton Bodysuit.jpg" alt="Newborn Cotton Bodysuit" class="product-image" onerror="this.style.display='none'">
+            <div class="product-info">
+                <div class="product-title">Newborn Cotton Bodysuit</div>
+                <div class="product-sku">SKU: BC-001</div>
+                <div class="product-price">25,000 UGX</div>
+                <button class="add-to-cart-btn" data-pid="1">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="images/clothing/Short Sleeve Baby Romper.jpg" alt="Short Sleeve Baby Romper" class="product-image" onerror="this.style.display='none'">
+            <div class="product-info">
+                <div class="product-title">Short Sleeve Baby Romper</div>
+                <div class="product-sku">SKU: BC-002</div>
+                <div class="product-price">30,000 UGX</div>
+                <button class="add-to-cart-btn" data-pid="2">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="images/clothing/Long Sleeve Baby Romper.JPEG" alt="Long Sleeve Baby Romper" class="product-image" onerror="this.style.display='none'">
+            <div class="product-info">
+                <div class="product-title">Long Sleeve Baby Romper</div>
+                <div class="product-sku">SKU: BC-003</div>
+                <div class="product-price">35,000 UGX</div>
+                <button class="add-to-cart-btn" data-pid="3">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="images/clothing/Baby Pajama Set (2pcs.jpg" alt="Baby Pajama Set (2pcs)" class="product-image" onerror="this.style.display='none'">
+            <div class="product-info">
+                <div class="product-title">Baby Pajama Set (2pcs)</div>
+                <div class="product-sku">SKU: BC-004</div>
+                <div class="product-price">45,000 UGX</div>
+                <button class="add-to-cart-btn" data-pid="4">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="images/clothing/baby winter jacket.JPEG" alt="Baby Winter Jacket" class="product-image" onerror="this.style.display='none'">
+            <div class="product-info">
+                <div class="product-title">Baby Winter Jacket</div>
+                <div class="product-sku">SKU: BC-005</div>
+                <div class="product-price">85,000 UGX</div>
+                <button class="add-to-cart-btn" data-pid="5">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="images/clothing/Baby Denim.jpg" alt="Baby Denim Overall" class="product-image" onerror="this.style.display='none'">
+            <div class="product-info">
+                <div class="product-title">Baby Denim Overall</div>
+                <div class="product-sku">SKU: BC-006</div>
+                <div class="product-price">70,000 UGX</div>
+                <button class="add-to-cart-btn" data-pid="6">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="images/clothing/Baby Girl Floral Dress.jpg" alt="Baby Girl Floral Dress" class="product-image" onerror="this.style.display='none'">
+            <div class="product-info">
+                <div class="product-title">Baby Girl Floral Dress</div>
+                <div class="product-sku">SKU: BC-007</div>
+                <div class="product-price">60,000 UGX</div>
+                <button class="add-to-cart-btn" data-pid="7">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="images/toys/Plush Teddy Bear (Small).jpg" alt="Plush Teddy Bear (Small)" class="product-image" onerror="this.style.display='none'">
+            <div class="product-info">
+                <div class="product-title">Plush Teddy Bear (Small)</div>
+                <div class="product-sku">SKU: BT-001</div>
+                <div class="product-price">35,000 UGX</div>
+                <button class="add-to-cart-btn" data-pid="8">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="images/toys/Plush Teddy Bear (Large).jpg" alt="Plush Teddy Bear (Large)" class="product-image" onerror="this.style.display='none'">
+            <div class="product-info">
+                <div class="product-title">Plush Teddy Bear (Large)</div>
+                <div class="product-sku">SKU: BT-002</div>
+                <div class="product-price">95,000 UGX</div>
+                <button class="add-to-cart-btn" data-pid="9">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="images/toys/Baby Rattle Toy.jpg" alt="Baby Rattle Toy" class="product-image" onerror="this.style.display='none'">
+            <div class="product-info">
+                <div class="product-title">Baby Rattle Toy</div>
+                <div class="product-sku">SKU: BT-003</div>
+                <div class="product-price">18,000 UGX</div>
+                <button class="add-to-cart-btn" data-pid="10">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="images/feeding/Baby Bottle Set.jpg" alt="Baby Bottle Set (3pcs)" class="product-image" onerror="this.style.display='none'">
+            <div class="product-info">
+                <div class="product-title">Baby Bottle Set (3pcs)</div>
+                <div class="product-sku">SKU: FD-001</div>
+                <div class="product-price">32,000 UGX</div>
+                <button class="add-to-cart-btn" data-pid="11">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="images/feeding/Silicone Baby Spoon Set.jpg" alt="Silicone Baby Spoon Set" class="product-image" onerror="this.style.display='none'">
+            <div class="product-info">
+                <div class="product-title">Silicone Baby Spoon Set</div>
+                <div class="product-sku">SKU: FD-002</div>
+                <div class="product-price">12,000 UGX</div>
+                <button class="add-to-cart-btn" data-pid="12">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="images/feeding/Silicone Baby Bib.jpg" alt="Silicone Baby Bib" class="product-image" onerror="this.style.display='none'">
+            <div class="product-info">
+                <div class="product-title">Silicone Baby Bib</div>
+                <div class="product-sku">SKU: FD-003</div>
+                <div class="product-price">14,000 UGX</div>
+                <button class="add-to-cart-btn" data-pid="13">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="images/feeding/Sippy Cup.jpg" alt="Sippy Cup" class="product-image" onerror="this.style.display='none'">
+            <div class="product-info">
+                <div class="product-title">Sippy Cup</div>
+                <div class="product-sku">SKU: FD-004</div>
+                <div class="product-price">16,000 UGX</div>
+                <button class="add-to-cart-btn" data-pid="14">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="images/toys/Teething Ring Set.jpg" alt="Teething Ring Set" class="product-image" onerror="this.style.display='none'">
+            <div class="product-info">
+                <div class="product-title">Teething Ring Set</div>
+                <div class="product-sku">SKU: TOY-004</div>
+                <div class="product-price">24,000 UGX</div>
+                <button class="add-to-cart-btn" data-pid="15">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+        <!-- Add more products as needed -->
+    </div>
+</div>
+    </main>
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>About BabyBliss</h3>
+                <p>Your one-stop shop for premium baby products. We provide safe, high-quality items for your little ones.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="faqs.html">FAQs</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Return & Refund Policy</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-phone"></i> +256 700 123456</li>
+                    <li><i class="fas fa-envelope"></i> info@babybliss.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <div class="newsletter">
+                    <p>Subscribe for baby care tips and exclusive offers!</p>
+                    <form action="#" method="POST">
+                        <input type="email" name="email" placeholder="Your email address" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2026 BabyBliss. All rights reserved.</p>
+            <div style="margin-top: 10px;">
+                <i class="fab fa-cc-visa" style="font-size: 24px; margin: 0 5px;"></i>
+                <i class="fab fa-cc-mastercard" style="font-size: 24px; margin: 0 5px;"></i>
+                <i class="fab fa-cc-paypal" style="font-size: 24px; margin: 0 5px;"></i>
+                <i class="fas fa-lock" style="font-size: 24px; margin: 0 5px;"></i>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Simple cart functionality using localStorage
+        function addToCart(productId) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let existing = cart.find(item => item.id == productId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({id: productId, quantity: 1});
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showNotification('✓ Added to cart!');
+        }
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            let el = document.getElementById('cartCount');
+            if (el) {
+                el.textContent = count;
+                el.style.display = count > 0 ? 'flex' : 'none';
+            }
+        }
+
+        function showNotification(message, isError) {
+            document.querySelectorAll('.notification').forEach(function (n) { n.remove(); });
+            const n = document.createElement('div');
+            n.className = 'notification' + (isError ? ' error' : '');
+            n.textContent = message;
+            document.body.appendChild(n);
+            setTimeout(function () {
+                n.style.opacity    = '0';
+                n.style.transition = 'opacity 0.3s';
+                setTimeout(function () { n.remove(); }, 300);
+            }, 3000);
+        }
+
+        // Attach click listeners
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.add-to-cart-btn').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    const pid = parseInt(this.getAttribute('data-pid'));
+                    addToCart(pid);
+                });
+            });
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

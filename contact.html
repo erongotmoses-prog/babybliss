@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - BabyBliss</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #2C3E50;
+            --primary-green: #2ECC71;
+            --primary-red: #E74C3C;
+            --white: #FFFFFF;
+            --black: #2C3E50;
+            --light-pink: #F8F9FA;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: var(--black);
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary-green);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--black);
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-green);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-submit:hover {
+            background: #27AE60;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            Free shipping on orders over 100,000 UGX! 🎉
+        </div>
+        <div class="header-main">
+            <a href="index.html" class="logo">Baby<span>Bliss</span></a>
+            
+            <form class="search-bar" action="shop.html" method="GET">
+                <input type="text" name="search" placeholder="Search for baby products...">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </form>
+            
+            <div class="header-icons" style="display:flex; gap:20px; align-items:center;">
+                <a href="wishlist.html" style="text-decoration:none; color:inherit;">
+                    <i class="fas fa-heart" style="font-size:24px;"></i>
+                </a>
+
+                <div class="cart-icon" onclick="window.location.href='cart.html'"
+                     style="position:relative; cursor:pointer;">
+                    <i class="fas fa-shopping-cart" style="font-size:24px;"></i>
+                    <span class="cart-count" id="cartCount"
+                          style="display:none; position:absolute; top:-8px; right:-8px;
+                                 background:#e74c3c; color:white; border-radius:50%;
+                                 width:20px; height:20px; font-size:11px; font-weight:bold;
+                                 align-items:center; justify-content:center;">0</span>
+                </div>
+
+            </div>
+        </div>
+        
+        <nav class="nav-menu">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="new-arrivals.html">New Arrivals</a></li>
+                <li><a href="best-sellers.html">Best Sellers</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="faqs.html">FAQs</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+<!-- Hero Section -->
+<section style="background: linear-gradient(135deg, var(--primary-blue), var(--primary-green)); padding: 60px 5%; text-align: center; position: relative; overflow: hidden;">
+    <!-- Decorative elements -->
+    <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: rgba(255,255,255,0.1); border-radius: 50%;"></div>
+    <div style="position: absolute; bottom: -50px; left: -50px; width: 200px; height: 200px; background: rgba(255,255,255,0.1); border-radius: 50%;"></div>
+    
+    <div style="max-width: 800px; margin: 0 auto; position: relative; z-index: 2;">
+        <h1 style="font-size: 48px; color: var(--white); margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">
+            <i class="fas fa-headset"></i> Contact Us
+        </h1>
+        <p style="font-size: 20px; color: var(--white); margin-bottom: 30px;">
+            We're here to help! Reach out to us anytime
+        </p>
+        <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+            <div style="background: rgba(255,255,255,0.2); padding: 15px 25px; border-radius: 50px; backdrop-filter: blur(10px);">
+                <span style="color: var(--white); font-weight: bold;">📞 24/7 Support</span>
+            </div>
+            <div style="background: rgba(255,255,255,0.2); padding: 15px 25px; border-radius: 50px; backdrop-filter: blur(10px);">
+                <span style="color: var(--white); font-weight: bold;">⚡ Quick Response</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Information Cards -->
+<section style="padding: 60px 5%;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 50px;">
+            <!-- Phone Card -->
+            <div style="background: var(--white); border-radius: 20px; padding: 40px 30px; text-align: center; border: 3px solid var(--primary-green); transition: all 0.3s;">
+                <div style="width: 80px; height: 80px; background: var(--primary-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="fas fa-phone-alt" style="font-size: 32px; color: var(--white);"></i>
+                </div>
+                <h3 style="font-size: 24px; margin-bottom: 15px; color: var(--black);">Call Us</h3>
+                <p style="color: #666; margin-bottom: 10px;">24/7 Customer Support</p>
+                <p style="font-size: 20px; font-weight: bold; color: var(--primary-red);">+256 700 123456</p>
+                <p style="font-size: 18px; color: var(--primary-blue);">+256 701 789012</p>
+            </div>
+            
+            <!-- Email Card -->
+            <div style="background: var(--white); border-radius: 20px; padding: 40px 30px; text-align: center; border: 3px solid var(--primary-green); transition: all 0.3s;">
+                <div style="width: 80px; height: 80px; background: var(--primary-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="fas fa-envelope" style="font-size: 32px; color: var(--white);"></i>
+                </div>
+                <h3 style="font-size: 24px; margin-bottom: 15px; color: var(--black);">Email Us</h3>
+                <p style="color: #666; margin-bottom: 10px;">General Inquiries</p>
+                <p style="font-size: 18px; color: var(--primary-blue);">info@babybliss.com</p>
+                <p style="font-size: 18px; color: var(--primary-red);">support@babybliss.com</p>
+            </div>
+            
+            <!-- Visit Us Card -->
+            <div style="background: var(--white); border-radius: 20px; padding: 40px 30px; text-align: center; border: 3px solid var(--primary-green); transition: all 0.3s;">
+                <div style="width: 80px; height: 80px; background: var(--primary-red); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="fas fa-map-marker-alt" style="font-size: 32px; color: var(--white);"></i>
+                </div>
+                <h3 style="font-size: 24px; margin-bottom: 15px; color: var(--black);">Visit Us</h3>
+                <p style="color: #666; margin-bottom: 5px;">Forest Mall, Level 3</p>
+                <p style="color: #666; margin-bottom: 5px;">Kampala Road</p>
+                <p style="color: #666;">Kampala, Uganda</p>
+            </div>
+            
+            <!-- Hours Card -->
+            <div style="background: var(--white); border-radius: 20px; padding: 40px 30px; text-align: center; border: 3px solid var(--primary-green); transition: all 0.3s;">
+                <div style="width: 80px; height: 80px; background: var(--primary-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="fas fa-clock" style="font-size: 32px; color: var(--white);"></i>
+                </div>
+                <h3 style="font-size: 24px; margin-bottom: 15px; color: var(--black);">Working Hours</h3>
+                <p style="color: #666; margin-bottom: 5px;">Monday - Friday: 9am - 7pm</p>
+                <p style="color: #666; margin-bottom: 5px;">Saturday: 10am - 6pm</p>
+                <p style="color: #666;">Sunday: 11am - 4pm</p>
+            </div>
+        </div>
+        
+        <!-- Contact Form -->
+        <div class="contact-form">
+            <h2 style="text-align: center; margin-bottom: 30px; color: var(--black);">Send us a Message</h2>
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+    </main>
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>About BabyBliss</h3>
+                <p>Your one-stop shop for premium baby products. We provide safe, high-quality items for your little ones.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="faqs.html">FAQs</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Return & Refund Policy</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-phone"></i> +256 700 123456</li>
+                    <li><i class="fas fa-envelope"></i> info@babybliss.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <div class="newsletter">
+                    <p>Subscribe for baby care tips and exclusive offers!</p>
+                    <form action="#" method="POST">
+                        <input type="email" name="email" placeholder="Your email address" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2026 BabyBliss. All rights reserved.</p>
+            <div style="margin-top: 10px;">
+                <i class="fab fa-cc-visa" style="font-size: 24px; margin: 0 5px;"></i>
+                <i class="fab fa-cc-mastercard" style="font-size: 24px; margin: 0 5px;"></i>
+                <i class="fab fa-cc-paypal" style="font-size: 24px; margin: 0 5px;"></i>
+                <i class="fas fa-lock" style="font-size: 24px; margin: 0 5px;"></i>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Simple cart functionality using localStorage
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            let el = document.getElementById('cartCount');
+            if (el) {
+                el.textContent = count;
+                el.style.display = count > 0 ? 'flex' : 'none';
+            }
+        }
+        updateCartCount();
+    </script>
+</body>
+</html>

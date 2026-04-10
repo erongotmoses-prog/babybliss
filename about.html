@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - BabyBliss</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #2C3E50;
+            --primary-green: #2ECC71;
+            --primary-red: #E74C3C;
+            --white: #FFFFFF;
+            --black: #2C3E50;
+            --light-pink: #F8F9FA;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: var(--black);
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary-green);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            Free shipping on orders over 100,000 UGX! 🎉
+        </div>
+        <div class="header-main">
+            <a href="index.html" class="logo">Baby<span>Bliss</span></a>
+            
+            <form class="search-bar" action="shop.html" method="GET">
+                <input type="text" name="search" placeholder="Search for baby products...">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </form>
+            
+            <div class="header-icons" style="display:flex; gap:20px; align-items:center;">
+                <a href="wishlist.html" style="text-decoration:none; color:inherit;">
+                    <i class="fas fa-heart" style="font-size:24px;"></i>
+                </a>
+
+                <div class="cart-icon" onclick="window.location.href='cart.html'"
+                     style="position:relative; cursor:pointer;">
+                    <i class="fas fa-shopping-cart" style="font-size:24px;"></i>
+                    <span class="cart-count" id="cartCount"
+                          style="display:none; position:absolute; top:-8px; right:-8px;
+                                 background:#e74c3c; color:white; border-radius:50%;
+                                 width:20px; height:20px; font-size:11px; font-weight:bold;
+                                 align-items:center; justify-content:center;">0</span>
+                </div>
+
+            </div>
+        </div>
+        
+        <nav class="nav-menu">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="new-arrivals.html">New Arrivals</a></li>
+                <li><a href="best-sellers.html">Best Sellers</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="faqs.html">FAQs</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+<!-- Hero Section -->
+<section style="background: linear-gradient(135deg, var(--primary-blue), var(--primary-green)); padding: 80px 5%; text-align: center; position: relative; overflow: hidden;">
+    <!-- Decorative baby elements -->
+    <div style="position: absolute; top: 20px; left: 20px; font-size: 60px; opacity: 0.1; transform: rotate(-15deg);">👶</div>
+    <div style="position: absolute; bottom: 20px; right: 20px; font-size: 60px; opacity: 0.1; transform: rotate(15deg);">🍼</div>
+    <div style="position: absolute; top: 50%; left: 10%; font-size: 40px; opacity: 0.1;">🧸</div>
+    <div style="position: absolute; bottom: 30%; right: 15%; font-size: 40px; opacity: 0.1;">👕</div>
+    
+    <div style="max-width: 800px; margin: 0 auto; position: relative; z-index: 2;">
+        <h1 style="font-size: 48px; color: var(--white); margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">
+            About BabyBliss
+        </h1>
+        <p style="font-size: 20px; color: var(--white); margin-bottom: 30px;">
+            Your trusted partner in parenthood, providing safe and quality products for your little ones since 2020
+        </p>
+        <div style="display: flex; justify-content: center; gap: 20px;">
+            <div style="background: rgba(255,255,255,0.2); padding: 15px 25px; border-radius: 50px; backdrop-filter: blur(10px);">
+                <span style="color: var(--white); font-weight: bold;">🎯 Mission Driven</span>
+            </div>
+            <div style="background: rgba(255,255,255,0.2); padding: 15px 25px; border-radius: 50px; backdrop-filter: blur(10px);">
+                <span style="color: var(--white); font-weight: bold;">💝 Parent Approved</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Story Section -->
+<section style="padding: 80px 5%;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center;">
+            <div>
+                <h2 style="font-size: 36px; color: var(--black); margin-bottom: 20px; position: relative;">
+                    Our Story
+                    <span style="display: block; width: 80px; height: 4px; background: var(--primary-red); margin-top: 10px;"></span>
+                </h2>
+                <p style="font-size: 18px; color: #666; line-height: 1.8; margin-bottom: 20px;">
+                    BabyBliss was born from a simple idea: every baby deserves the best start in life. Founded in 2020 by a team of parents and child development experts, we set out to create a one-stop shop for premium baby products that prioritize safety, comfort, and development.
+                </p>
+                <p style="font-size: 18px; color: #666; line-height: 1.8; margin-bottom: 20px;">
+                    What started as a small online store has grown into a trusted destination for thousands of parents across Uganda. We personally test and select every product in our collection to ensure they meet our high standards for quality and safety.
+                </p>
+                <div style="display: flex; gap: 30px; margin-top: 30px;">
+                    <div>
+                        <span style="font-size: 48px; font-weight: bold; color: var(--primary-red);">5000+</span>
+                        <p style="color: #666;">Happy Parents</p>
+                    </div>
+                    <div>
+                        <span style="font-size: 48px; font-weight: bold; color: var(--primary-blue);">1000+</span>
+                        <p style="color: #666;">Products</p>
+                    </div>
+                    <div>
+                        <span style="font-size: 48px; font-weight: bold; color: var(--primary-green);">4.8★</span>
+                        <p style="color: #666;">Customer Rating</p>
+                    </div>
+                </div>
+            </div>
+            <div style="position: relative;">
+                <div style="background: var(--light-pink); padding: 30px; border-radius: 30px; border: 4px solid var(--primary-green); position: relative; z-index: 2;">
+                    <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Happy baby" style="width: 100%; border-radius: 20px; border: 3px solid var(--white);">
+                </div>
+                <!-- Decorative element -->
+                <div style="position: absolute; top: -20px; right: -20px; width: 150px; height: 150px; background: var(--primary-blue); border-radius: 50%; opacity: 0.1; z-index: 1;"></div>
+                <div style="position: absolute; bottom: -20px; left: -20px; width: 150px; height: 150px; background: var(--primary-red); border-radius: 50%; opacity: 0.1; z-index: 1;"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Values Section -->
+<section style="padding: 80px 5%; background: linear-gradient(135deg, var(--light-pink), var(--white));">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <h2 class="section-title">
+            <i class="fas fa-heart" style="color: var(--primary-red);"></i> 
+            Our Core Values
+        </h2>
+        <p style="text-align: center; margin-bottom: 50px; color: #666; font-size: 18px;">
+            The principles that guide everything we do
+        </p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+            <!-- Value 1 -->
+            <div style="background: var(--white); border-radius: 20px; padding: 40px 30px; text-align: center; border: 3px solid var(--primary-green); transition: all 0.3s;">
+                <div style="font-size: 64px; margin-bottom: 20px;">🛡️</div>
+                <h3 style="font-size: 24px; margin-bottom: 15px; color: var(--black);">Safety First</h3>
+                <p style="color: #666; line-height: 1.6;">All our products meet or exceed international safety standards. We never compromise on your baby's safety.</p>
+            </div>
+            
+            <!-- Value 2 -->
+            <div style="background: var(--white); border-radius: 20px; padding: 40px 30px; text-align: center; border: 3px solid var(--primary-green); transition: all 0.3s;">
+                <div style="font-size: 64px; margin-bottom: 20px;">🌱</div>
+                <h3 style="font-size: 24px; margin-bottom: 15px; color: var(--black);">Eco-Conscious</h3>
+                <p style="color: #666; line-height: 1.6;">We prioritize sustainable materials and environmentally friendly packaging for a better future.</p>
+            </div>
+            
+            <!-- Value 3 -->
+            <div style="background: var(--white); border-radius: 20px; padding: 40px 30px; text-align: center; border: 3px solid var(--primary-green); transition: all 0.3s;">
+                <div style="font-size: 64px; margin-bottom: 20px;">💝</div>
+                <h3 style="font-size: 24px; margin-bottom: 15px; color: var(--black);">Parent Tested</h3>
+                <p style="color: #666; line-height: 1.6;">Every product is tested by real parents and their babies before it makes it to our store.</p>
+            </div>
+            
+            <!-- Value 4 -->
+            <div style="background: var(--white); border-radius: 20px; padding: 40px 30px; text-align: center; border: 3px solid var(--primary-green); transition: all 0.3s;">
+                <div style="font-size: 64px; margin-bottom: 20px;">🤝</div>
+                <h3 style="font-size: 24px; margin-bottom: 15px; color: var(--black);">Community Focus</h3>
+                <p style="color: #666; line-height: 1.6;">We support local parenting groups and donate a portion of profits to children's charities.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section style="padding: 80px 5%; background: var(--light-pink); text-align: center;">
+    <div style="max-width: 600px; margin: 0 auto;">
+        <h2 style="font-size: 36px; color: var(--black); margin-bottom: 20px;">Join the BabyBliss Family</h2>
+        <p style="color: #666; margin-bottom: 30px; font-size: 18px;">
+            Sign up for our newsletter and get 10% off your first order, plus baby care tips and exclusive offers!
+        </p>
+        <form style="display: flex; gap: 10px; max-width: 500px; margin: 0 auto;">
+            <input type="email" placeholder="Your email address" style="flex: 1; padding: 15px; border: 3px solid var(--primary-green); border-radius: 30px; outline: none;">
+            <button type="submit" style="padding: 15px 30px; background: var(--primary-red); color: var(--white); border: none; border-radius: 30px; font-weight: bold; cursor: pointer; transition: all 0.3s;">
+                Subscribe
+            </button>
+        </form>
+        <div style="margin-top: 30px; display: flex; justify-content: center; gap: 20px;">
+            <a href="contact.html" style="text-decoration: none; padding: 12px 30px; background: var(--primary-blue); color: var(--white); border-radius: 30px; font-weight: bold;">Contact Us</a>
+            <a href="shop.html" style="text-decoration: none; padding: 12px 30px; background: var(--primary-green); color: var(--white); border-radius: 30px; font-weight: bold;">Shop Now</a>
+        </div>
+    </div>
+</section>
+    </main>
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>About BabyBliss</h3>
+                <p>Your one-stop shop for premium baby products. We provide safe, high-quality items for your little ones.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="faqs.html">FAQs</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Return & Refund Policy</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-phone"></i> +256 700 123456</li>
+                    <li><i class="fas fa-envelope"></i> info@babybliss.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <div class="newsletter">
+                    <p>Subscribe for baby care tips and exclusive offers!</p>
+                    <form action="#" method="POST">
+                        <input type="email" name="email" placeholder="Your email address" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2026 BabyBliss. All rights reserved.</p>
+            <div style="margin-top: 10px;">
+                <i class="fab fa-cc-visa" style="font-size: 24px; margin: 0 5px;"></i>
+                <i class="fab fa-cc-mastercard" style="font-size: 24px; margin: 0 5px;"></i>
+                <i class="fab fa-cc-paypal" style="font-size: 24px; margin: 0 5px;"></i>
+                <i class="fas fa-lock" style="font-size: 24px; margin: 0 5px;"></i>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Simple cart functionality using localStorage
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            let el = document.getElementById('cartCount');
+            if (el) {
+                el.textContent = count;
+                el.style.display = count > 0 ? 'flex' : 'none';
+            }
+        }
+        updateCartCount();
+    </script>
+</body>
+</html>

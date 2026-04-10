@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Sellers - BabyBliss</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #2C3E50;
+            --primary-green: #2ECC71;
+            --primary-red: #E74C3C;
+            --white: #FFFFFF;
+            --black: #2C3E50;
+            --light-gray: #F6F8FA;
+        }
+        .page-hero { padding: 70px 5%; text-align: center; background: linear-gradient(135deg, var(--primary-red), var(--primary-blue)); color: var(--white); }
+        .page-hero h1 { font-size: clamp(36px, 4vw, 52px); margin-bottom: 14px; }
+        .hero-subtitle { font-size: 18px; color: rgba(255,255,255,0.85); max-width: 720px; margin: 0 auto 30px; }
+        .hero-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+        .hero-badge { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 14px 24px; font-weight: 700; color: #fff; }
+        .best-sellers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; max-width: 1200px; margin: 0 auto; padding: 40px 5% 80px; }
+        .best-card { background: var(--white); border-radius: 22px; overflow: hidden; border: 1px solid #E8ECEF; box-shadow: 0 16px 40px rgba(0,0,0,0.06); display: flex; flex-direction: column; }
+        .best-card img { width: 100%; height: 250px; object-fit: cover; display: block; }
+        .best-card-body { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+        .best-card-title { font-size: 20px; color: var(--black); font-weight: 800; }
+        .best-card-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: #596875; font-size: 14px; }
+        .best-card-price { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; color: var(--primary-red); }
+        .best-card-price .original { font-size: 14px; color: #999; text-decoration: line-through; }
+        .best-card-stars { display: flex; align-items: center; gap: 8px; color: #F1C40F; }
+        .best-card-stars span { color: #596875; font-size: 14px; }
+        .best-card-button { margin-top: auto; }
+        .btn-primary { width: 100%; padding: 14px 18px; background: var(--primary-blue); color: var(--white); border: none; border-radius: 999px; font-weight: 700; cursor: pointer; transition: transform 0.25s ease, background 0.25s ease; }
+        .btn-primary:hover { background: #1B2A40; transform: translateY(-2px); }
+        .section-block { padding: 60px 5%; max-width: 1200px; margin: 0 auto; }
+        .section-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .stat-card { background: var(--light-gray); padding: 28px; border-radius: 20px; text-align: center; border: 1px solid #E8ECEF; }
+        .stat-card h3 { font-size: 28px; margin-bottom: 10px; color: var(--primary-blue); }
+        .stat-card p { color: #5A6B7A; font-size: 15px; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            Free shipping on orders over 100,000 UGX! 🎉
+        </div>
+        <div class="header-main">
+            <a href="index.html" class="logo">Baby<span>Bliss</span></a>
+            <form class="search-bar" action="shop.html" method="GET">
+                <input type="text" name="search" placeholder="Search for baby products...">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </form>
+            <div class="header-icons" style="display:flex; gap:20px; align-items:center;">
+                <a href="wishlist.html" style="text-decoration:none; color:inherit;">
+                    <i class="fas fa-heart" style="font-size:24px;"></i>
+                </a>
+                <div class="cart-icon" onclick="window.location.href='cart.html'" style="position:relative; cursor:pointer;">
+                    <i class="fas fa-shopping-cart" style="font-size:24px;"></i>
+                    <span class="cart-count" id="cartCount" style="display:none; position:absolute; top:-8px; right:-8px; background:#e74c3c; color:white; border-radius:50%; width:20px; height:20px; font-size:11px; font-weight:bold; align-items:center; justify-content:center;">0</span>
+                </div>
+            </div>
+        </div>
+        <nav class="nav-menu">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="new-arrivals.html">New Arrivals</a></li>
+                <li><a href="best-sellers.html">Best Sellers</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="faqs.html">FAQs</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="page-hero">
+            <h1><i class="fas fa-crown"></i> Best Sellers</h1>
+            <p class="hero-subtitle">Browse the products parents trust most. These best-selling goodies are selected for safety, comfort, and everyday convenience.</p>
+            <div class="hero-badges">
+                <span class="hero-badge"><i class="fas fa-shopping-bag"></i> 25+ Top Rated Picks</span>
+                <span class="hero-badge"><i class="fas fa-star"></i> 4.8/5 Average Rating</span>
+                <span class="hero-badge"><i class="fas fa-fire"></i> 12,000+ Units Sold</span>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="section-grid">
+                <div class="stat-card">
+                    <h3>Fast Delivery</h3>
+                    <p>Enjoy priority shipping on our best sellers and get your essentials sooner.</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Trusted Quality</h3>
+                    <p>Each product is vetted for comfort, durability, and baby-safe materials.</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Popular Picks</h3>
+                    <p>Handpicked items that are loved by families across Uganda.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="best-sellers-grid">
+            <article class="best-card">
+                <img src="assets/images/placeholder.jpg" alt="Premium Baby Stroller" onerror="this.style.display='none'">
+                <div class="best-card-body">
+                    <div class="best-card-title">Premium Baby Stroller</div>
+                    <div class="best-card-meta">
+                        <span><i class="fas fa-star"></i> 4.9 rating</span>
+                        <span>Free shipping</span>
+                    </div>
+                    <div class="best-card-price"><span class="original">145,000 UGX</span> 119,000 UGX</div>
+                    <div class="best-card-stars">
+                        <span><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+                        <span>(320 reviews)</span>
+                    </div>
+                    <div class="best-card-button">
+                        <button class="btn-primary add-to-cart" data-product-id="101">Add to Cart</button>
+                    </div>
+                </div>
+            </article>
+            <article class="best-card">
+                <img src="assets/images/placeholder.jpg" alt="Organic Cotton Baby Set" onerror="this.style.display='none'">
+                <div class="best-card-body">
+                    <div class="best-card-title">Organic Cotton Baby Set</div>
+                    <div class="best-card-meta">
+                        <span><i class="fas fa-tree"></i> Eco-friendly</span>
+                        <span>Best seller</span>
+                    </div>
+                    <div class="best-card-price"><span class="original">65,000 UGX</span> 52,000 UGX</div>
+                    <div class="best-card-stars">
+                        <span><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                        <span>(210 reviews)</span>
+                    </div>
+                    <div class="best-card-button">
+                        <button class="btn-primary add-to-cart" data-product-id="102">Add to Cart</button>
+                    </div>
+                </div>
+            </article>
+            <article class="best-card">
+                <img src="assets/images/placeholder.jpg" alt="Baby Feeding Essentials" onerror="this.style.display='none'">
+                <div class="best-card-body">
+                    <div class="best-card-title">Baby Feeding Essentials Kit</div>
+                    <div class="best-card-meta">
+                        <span><i class="fas fa-heart"></i> Parent favorite</span>
+                        <span>Limited stock</span>
+                    </div>
+                    <div class="best-card-price">72,000 UGX</div>
+                    <div class="best-card-stars">
+                        <span><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+                        <span>(180 reviews)</span>
+                    </div>
+                    <div class="best-card-button">
+                        <button class="btn-primary add-to-cart" data-product-id="103">Add to Cart</button>
+                    </div>
+                </div>
+            </article>
+            <article class="best-card">
+                <img src="assets/images/placeholder.jpg" alt="Cozy Baby Blanket" onerror="this.style.display='none'">
+                <div class="best-card-body">
+                    <div class="best-card-title">Cozy Baby Blanket</div>
+                    <div class="best-card-meta">
+                        <span><i class="fas fa-snowflake"></i> Soft & warm</span>
+                        <span>Great gift</span>
+                    </div>
+                    <div class="best-card-price">35,000 UGX</div>
+                    <div class="best-card-stars">
+                        <span><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                        <span>(140 reviews)</span>
+                    </div>
+                    <div class="best-card-button">
+                        <button class="btn-primary add-to-cart" data-product-id="104">Add to Cart</button>
+                    </div>
+                </div>
+            </article>
+            <article class="best-card">
+                <img src="assets/images/placeholder.jpg" alt="Baby Activity Gym" onerror="this.style.display='none'">
+                <div class="best-card-body">
+                    <div class="best-card-title">Baby Activity Gym</div>
+                    <div class="best-card-meta">
+                        <span><i class="fas fa-bolt"></i> Stimulating</span>
+                        <span>Top rated</span>
+                    </div>
+                    <div class="best-card-price">89,000 UGX</div>
+                    <div class="best-card-stars">
+                        <span><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+                        <span>(95 reviews)</span>
+                    </div>
+                    <div class="best-card-button">
+                        <button class="btn-primary add-to-cart" data-product-id="105">Add to Cart</button>
+                    </div>
+                </div>
+            </article>
+            <article class="best-card">
+                <img src="assets/images/placeholder.jpg" alt="Baby Travel Carrier" onerror="this.style.display='none'">
+                <div class="best-card-body">
+                    <div class="best-card-title">Baby Travel Carrier</div>
+                    <div class="best-card-meta">
+                        <span><i class="fas fa-plane"></i> Travel-ready</span>
+                        <span>Best value</span>
+                    </div>
+                    <div class="best-card-price"><span class="original">120,000 UGX</span> 98,000 UGX</div>
+                    <div class="best-card-stars">
+                        <span><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                        <span>(260 reviews)</span>
+                    </div>
+                    <div class="best-card-button">
+                        <button class="btn-primary add-to-cart" data-product-id="106">Add to Cart</button>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>About BabyBliss</h3>
+                <p>Your one-stop shop for premium baby products. We provide safe, high-quality items for your little ones.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="new-arrivals.html">New Arrivals</a></li>
+                    <li><a href="faqs.html">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Return & Refund Policy</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-phone"></i> +256 700 123456</li>
+                    <li><i class="fas fa-envelope"></i> info@babybliss.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <div class="newsletter">
+                    <p>Subscribe for baby care tips and exclusive offers!</p>
+                    <form action="#" method="POST">
+                        <input type="email" name="email" placeholder="Your email address" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 BabyBliss. All rights reserved.</p>
+            <div style="margin-top: 10px;">
+                <i class="fab fa-cc-visa" style="font-size: 24px; margin: 0 5px;"></i>
+                <i class="fab fa-cc-mastercard" style="font-size: 24px; margin: 0 5px;"></i>
+                <i class="fab fa-cc-paypal" style="font-size: 24px; margin: 0 5px;"></i>
+                <i class="fas fa-lock" style="font-size: 24px; margin: 0 5px;"></i>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/main.js"></script>
+    <script>
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            let el = document.getElementById('cartCount');
+            if (el) {
+                el.textContent = count;
+                el.style.display = count > 0 ? 'flex' : 'none';
+            }
+        }
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+    </script>
+</body>
+</html>

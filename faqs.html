@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQs - BabyBliss</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #2C3E50;
+            --primary-green: #2ECC71;
+            --primary-red: #E74C3C;
+            --white: #FFFFFF;
+            --black: #2C3E50;
+            --light-pink: #F8F9FA;
+        }
+        .page-hero { padding: 70px 5%; text-align: center; background: linear-gradient(135deg, var(--primary-blue), var(--primary-green)); color: var(--white); }
+        .page-hero h1 { font-size: clamp(36px, 4vw, 52px); margin-bottom: 14px; }
+        .hero-subtitle { margin: 0 auto 30px; max-width: 720px; font-size: 18px; color: rgba(255,255,255,0.92); }
+        .faq-section { padding: 60px 5%; max-width: 900px; margin: 0 auto; }
+        .faq-card { background: var(--white); border-radius: 20px; border: 1px solid #E8ECEF; overflow: hidden; margin-bottom: 18px; }
+        .faq-card button { width: 100%; padding: 22px 24px; background: none; border: none; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 18px; color: var(--black); font-weight: 700; }
+        .faq-card button:hover { background: #F2F6F9; }
+        .faq-answer { padding: 0 24px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease; color: #556778; font-size: 15px; line-height: 1.8; }
+        .faq-card.open .faq-answer { max-height: 300px; padding-bottom: 22px; }
+        .faq-card i { transition: transform 0.3s ease; }
+        .faq-card.open i { transform: rotate(180deg); }
+        .help-box { background: var(--light-pink); border: 1px dashed var(--primary-green); padding: 34px; border-radius: 20px; text-align: center; margin-top: 40px; }
+        .help-box h3 { margin-bottom: 14px; color: var(--primary-blue); }
+        .help-box a { display: inline-block; margin: 8px 10px; padding: 12px 26px; border-radius: 999px; background: var(--primary-blue); color: var(--white); text-decoration: none; font-weight: 700; transition: background 0.25s ease; }
+        .help-box a.email { background: var(--primary-green); }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            Free shipping on orders over 100,000 UGX! 🎉
+        </div>
+        <div class="header-main">
+            <a href="index.html" class="logo">Baby<span>Bliss</span></a>
+            <form class="search-bar" action="shop.html" method="GET">
+                <input type="text" name="search" placeholder="Search for baby products...">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </form>
+            <div class="header-icons" style="display:flex; gap:20px; align-items:center;">
+                <a href="wishlist.html" style="text-decoration:none; color:inherit;">
+                    <i class="fas fa-heart" style="font-size:24px;"></i>
+                </a>
+                <div class="cart-icon" onclick="window.location.href='cart.html'" style="position:relative; cursor:pointer;">
+                    <i class="fas fa-shopping-cart" style="font-size:24px;"></i>
+                    <span class="cart-count" id="cartCount" style="display:none; position:absolute; top:-8px; right:-8px; background:#e74c3c; color:white; border-radius:50%; width:20px; height:20px; font-size:11px; font-weight:bold; align-items:center; justify-content:center;">0</span>
+                </div>
+            </div>
+        </div>
+        <nav class="nav-menu">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="new-arrivals.html">New Arrivals</a></li>
+                <li><a href="best-sellers.html">Best Sellers</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="faqs.html">FAQs</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="page-hero">
+            <h1><i class="fas fa-question-circle"></i> Frequently Asked Questions</h1>
+            <p class="hero-subtitle">Find quick answers to our most common questions about orders, shipping, payment, returns and more.</p>
+        </section>
+
+        <section class="faq-section">
+            <div class="faq-card">
+                <button type="button" onclick="toggleFAQ(this)">
+                    <span>What payment methods do you accept?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>We accept mobile money (MTN, Airtel), credit/debit cards (Visa, Mastercard), bank transfers, and cash on delivery within Kampala.</p>
+                </div>
+            </div>
+            <div class="faq-card">
+                <button type="button" onclick="toggleFAQ(this)">
+                    <span>How long does delivery take?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Orders are usually delivered within 2-4 business days inside Kampala and 3-6 days nationwide. Express shipping is available for selected items.</p>
+                </div>
+            </div>
+            <div class="faq-card">
+                <button type="button" onclick="toggleFAQ(this)">
+                    <span>What is your return policy?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>We offer a 30-day return policy for unused items in their original packaging. Contact support to initiate a return and receive a refund or exchange.</p>
+                </div>
+            </div>
+            <div class="faq-card">
+                <button type="button" onclick="toggleFAQ(this)">
+                    <span>Do you ship outside Uganda?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Currently we ship within Uganda only. For special cross-border requests, please email us and we will do our best to help.</p>
+                </div>
+            </div>
+            <div class="faq-card">
+                <button type="button" onclick="toggleFAQ(this)">
+                    <span>How can I track my order?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>You will receive an order confirmation email with a tracking number once your order ships. Use the tracking number on the courier site or contact support for help.</p>
+                </div>
+            </div>
+
+            <div class="help-box">
+                <h3>Still Have Questions?</h3>
+                <p>If you need help with an order, product selection, or returns, our support team is here for you.</p>
+                <a href="tel:+256700123456"><i class="fas fa-phone"></i> Call Us</a>
+                <a href="mailto:support@babybliss.com" class="email"><i class="fas fa-envelope"></i> Email Support</a>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>About BabyBliss</h3>
+                <p>Your one-stop shop for premium baby products. We provide safe, high-quality items for your little ones.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="best-sellers.html">Best Sellers</a></li>
+                    <li><a href="new-arrivals.html">New Arrivals</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Return & Refund Policy</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-phone"></i> +256 700 123456</li>
+                    <li><i class="fas fa-envelope"></i> info@babybliss.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <div class="newsletter">
+                    <p>Subscribe for baby care tips and exclusive offers!</p>
+                    <form action="#" method="POST">
+                        <input type="email" name="email" placeholder="Your email address" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 BabyBliss. All rights reserved.</p>
+            <div style="margin-top: 10px;">
+                <i class="fab fa-cc-visa" style="font-size: 24px; margin: 0 5px;"></i>
+                <i class="fab fa-cc-mastercard" style="font-size: 24px; margin: 0 5px;"></i>
+                <i class="fab fa-cc-paypal" style="font-size: 24px; margin: 0 5px;"></i>
+                <i class="fas fa-lock" style="font-size: 24px; margin: 0 5px;"></i>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/main.js"></script>
+    <script>
+        function toggleFAQ(button) {
+            const card = button.closest('.faq-card');
+            card.classList.toggle('open');
+        }
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            let el = document.getElementById('cartCount');
+            if (el) {
+                el.textContent = count;
+                el.style.display = count > 0 ? 'flex' : 'none';
+            }
+        }
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+    </script>
+</body>
+</html>

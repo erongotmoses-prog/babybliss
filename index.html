@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - BabyBliss</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+/*
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *  COLOUR PALETTE  (4 colours only)
+ *  --bb-dark    #2C3E50   dark navy   → headings, text, navs
+ *  --bb-green   #2ECC71   mint green  → primary actions, badges, accents
+ *  --bb-light   #F4F6F8   off-white   → section backgrounds
+ *  --bb-white   #FFFFFF   white       → cards, surfaces
+ *
+ *  Tints/shades of these four are allowed;
+ *  no additional hues are introduced.
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ */
+:root {
+    --bb-dark:   #2C3E50;
+    --bb-green:  #2ECC71;
+    --bb-light:  #F4F6F8;
+    --bb-white:  #FFFFFF;
+
+    /* derived tints — still within the 4-colour rule */
+    --bb-dark-80:  rgba(44,62,80,0.80);
+    --bb-dark-10:  rgba(44,62,80,0.06);
+    --bb-green-20: rgba(46,204,113,0.18);
+    --bb-green-dk: #27AE60;   /* darker shade of green */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Section title ──────────────────────────────────────────────────── */
+.section-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--bb-dark);
+    margin-bottom: 8px;
+}
+.section-title::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 3px;
+    background: var(--bb-green);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+.section-sub {
+    text-align: center;
+    color: var(--bb-dark-80);
+    font-size: 15px;
+    margin-bottom: 36px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HERO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.hero {
+    background: var(--bb-dark);
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+    position: relative;
+    overflow: hidden;
+}
+/* subtle green arc decoration — no extra colour */
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140%;
+    height: 240px;
+    background: var(--bb-light);
+    border-radius: 50%;
+}
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+}
+.hero-content h1 {
+    font-size: clamp(30px, 5vw, 52px);
+    font-weight: 900;
+    color: var(--bb-white);
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+/* green accent on a word */
+.hero-content h1 span { color: var(--bb-green); }
+.hero-content p {
+    font-size: clamp(15px, 2.5vw, 18px);
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 36px;
+    line-height: 1.7;
+}
+.hero-btn {
+    display: inline-block;
+    padding: 15px 44px;
+    background: var(--bb-green);
+    color: var(--bb-white);
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 6px 24px rgba(46,204,113,0.35);
+}
+.hero-btn:hover {
+    background: var(--bb-green-dk);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(46,204,113,0.45);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CATEGORIES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.categories-section {
+    padding: 70px 5% 60px;
+    background: var(--bb-light);
+}
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 18px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.category-card {
+    background: var(--bb-white);
+    border-radius: 16px;
+    padding: 22px 14px 18px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.25s;
+    box-shadow: 0 2px 10px var(--bb-dark-10);
+}
+.category-card:hover {
+    border-color: var(--bb-green);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px var(--bb-green-20);
+}
+.category-icon {
+    font-size: 34px;
+    display: block;
+    margin-bottom: 10px;
+    line-height: 1;
+}
+.category-card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--bb-dark);
+    margin-bottom: 4px;
+}
+.category-card p {
+    font-size: 11px;
+    color: var(--bb-green);
+    font-weight: 600;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FEATURED PRODUCTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.featured-section {
+    padding: 70px 5% 60px;
+    background: var(--bb-white);
+}
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.product-card {
+    background: var(--bb-white);
+    border-radius: 16px;
+    border: 1.5px solid var(--bb-dark-10);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.28s;
+    box-shadow: 0 2px 12px var(--bb-dark-10);
+}
+.product-card:hover {
+    border-color: var(--bb-green);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 32px var(--bb-green-20);
+}
+.discount-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--bb-dark);
+    color: var(--bb-white);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    z-index: 2;
+    letter-spacing: 0.5px;
+}
+.product-img-wrap {
+    width: 100%;
+    height: 195px;
+    overflow: hidden;
+    background: var(--bb-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.product-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+.product-card:hover .product-img-wrap img { transform: scale(1.06); }
+.no-img { font-size: 56px; color: #ccc; }
+
+.product-info {
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.product-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--bb-dark);
+    margin-bottom: 10px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.product-name a { color: inherit; text-decoration: none; }
+.product-name a:hover { color: var(--bb-green); }
+
+.product-price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+.original-price {
+    font-size: 12px;
+    color: #aaa;
+    text-decoration: line-through;
+}
+.sell-price {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--bb-dark);
+}
+
+/* star rating — green tint, no new colour */
+.product-rating {
+    color: var(--bb-green);
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+.product-rating span { color: var(--bb-dark-80); margin-left: 3px; }
+
+.add-to-cart-btn {
+    width: 100%;
+    padding: 11px;
+    background: var(--bb-green);
+    color: var(--bb-white);
+    border: none;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+    margin-top: auto;
+    letter-spacing: 0.3px;
+}
+.add-to-cart-btn:hover:not(:disabled) {
+    background: var(--bb-green-dk);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px var(--bb-green-20);
+}
+.add-to-cart-btn:disabled {
+    background: #ccc;
+    color: #888;
+    cursor: not-allowed;
+}
+
+.quick-view {
+    position: absolute;
+    bottom: 58px;
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    background: var(--bb-dark-80);
+    color: var(--bb-white);
+    padding: 7px 18px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    opacity: 0;
+    transition: all 0.25s;
+    white-space: nowrap;
+    z-index: 3;
+}
+.product-card:hover .quick-view {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FLASH SALE  — dark bg, green accents
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.flash-sale {
+    background: var(--bb-dark);
+    padding: 70px 5%;
+    text-align: center;
+    color: var(--bb-white);
+}
+.flash-sale h2 {
+    font-size: 30px;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+.flash-sale h2 span { color: var(--bb-green); }
+.flash-sale > p {
+    font-size: 16px;
+    opacity: 0.75;
+    margin-bottom: 36px;
+}
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+}
+.countdown-box {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 18px 26px;
+    border-radius: 14px;
+    min-width: 84px;
+}
+.countdown-box .num {
+    font-size: 34px;
+    font-weight: 900;
+    display: block;
+    color: var(--bb-green);
+    line-height: 1;
+}
+.countdown-box .lbl {
+    font-size: 11px;
+    opacity: 0.65;
+    margin-top: 6px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+}
+.flash-btn {
+    display: inline-block;
+    padding: 14px 42px;
+    background: var(--bb-green);
+    color: var(--bb-white);
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all 0.25s;
+}
+.flash-btn:hover {
+    background: var(--bb-green-dk);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46,204,113,0.4);
+}
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            Free shipping on orders over 100,000 UGX! 🎉
+        </div>
+        <div class="header-main">
+            <a href="index.html" class="logo">Baby<span>Bliss</span></a>
+            
+            <form class="search-bar" action="shop.html" method="GET">
+                <input type="text" name="search" placeholder="Search for baby products...">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </form>
+            
+            <div class="header-icons" style="display:flex; gap:20px; align-items:center;">
+                <a href="wishlist.html" style="text-decoration:none; color:inherit;">
+                    <i class="fas fa-heart" style="font-size:24px;"></i>
+                </a>
+
+                <div class="cart-icon" onclick="window.location.href='cart.html'"
+                     style="position:relative; cursor:pointer;">
+                    <i class="fas fa-shopping-cart" style="font-size:24px;"></i>
+                    <span class="cart-count" id="cartCount"
+                          style="display:none; position:absolute; top:-8px; right:-8px;
+                                 background:#e74c3c; color:white; border-radius:50%;
+                                 width:20px; height:20px; font-size:11px; font-weight:bold;
+                                 align-items:center; justify-content:center;">0</span>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="nav-menu">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="new-arrivals.html">New Arrivals</a></li>
+                <li><a href="best-sellers.html">Best Sellers</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="faqs.html">FAQs</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+<!-- ── Hero ──────────────────────────────────────────────────────────── -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to <span>BabyBliss</span> 🍼</h1>
+        <p>Everything your little one needs, wrapped in love and care. Safe, quality products delivered to your door.</p>
+        <a href="shop.html" class="hero-btn">Shop Now &nbsp;→</a>
+    </div>
+</section>
+
+<!-- ── Categories ────────────────────────────────────────────────────── -->
+<section class="categories-section">
+    <h2 class="section-title">Shop by Category</h2>
+    <p class="section-sub">Find exactly what your baby needs</p>
+    <div class="category-grid">
+        <div class="category-card" onclick="window.location.href='shop.html?category=newborn'">
+            <span class="category-icon">👶</span>
+            <h3>Newborn</h3>
+            <p>Shop Now →</p>
+        </div>
+        <div class="category-card" onclick="window.location.href='shop.html?category=clothing'">
+            <span class="category-icon">👕</span>
+            <h3>Clothing</h3>
+            <p>Shop Now →</p>
+        </div>
+        <div class="category-card" onclick="window.location.href='shop.html?category=toys'">
+            <span class="category-icon">🧸</span>
+            <h3>Toys</h3>
+            <p>Shop Now →</p>
+        </div>
+        <div class="category-card" onclick="window.location.href='shop.html?category=accessories'">
+            <span class="category-icon">🎒</span>
+            <h3>Accessories</h3>
+            <p>Shop Now →</p>
+        </div>
+        <div class="category-card" onclick="window.location.href='shop.html?category=shoes'">
+            <span class="category-icon">👟</span>
+            <h3>Shoes</h3>
+            <p>Shop Now →</p>
+        </div>
+        <div class="category-card" onclick="window.location.href='shop.html?category=feeding'">
+            <span class="category-icon">🍼</span>
+            <h3>Feeding</h3>
+            <p>Shop Now →</p>
+        </div>
+    </div>
+</section>
+
+<!-- ── Featured Products ─────────────────────────────────────────────── -->
+<section class="featured-section">
+    <h2 class="section-title">Featured Products</h2>
+    <p class="section-sub">Handpicked favourites for your little one</p>
+    <div class="product-grid">
+        <div class="product-card">
+            <div class="product-img-wrap">
+                <span class="no-img">📦</span>
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">
+                    <a href="product-detail.html?id=11">So Soft Fabric Softener 750ml</a>
+                </h3>
+                <div class="product-price">
+                    <span class="original-price">8,500 UGX</span>
+                    <span class="sell-price">7,500 UGX</span>
+                </div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span>(45)</span>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToCart(11)">Add to Cart</button>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-img-wrap">
+                <span class="no-img">📦</span>
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">
+                    <a href="product-detail.html?id=12">Mortein Doom 180ml</a>
+                </h3>
+                <div class="product-price">
+                    <span class="original-price">10,000 UGX</span>
+                    <span class="sell-price">9,000 UGX</span>
+                </div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span>(32)</span>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToCart(12)">Add to Cart</button>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-img-wrap">
+                <span class="no-img">📦</span>
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">
+                    <a href="product-detail.html?id=14">Baby Rattle Toy</a>
+                </h3>
+                <div class="product-price">
+                    <span class="original-price">18,000 UGX</span>
+                    <span class="sell-price">16,000 UGX</span>
+                </div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span>(67)</span>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToCart(14)">Add to Cart</button>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-img-wrap">
+                <span class="no-img">📦</span>
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">
+                    <a href="product-detail.html?id=15">Plush Teddy Bear (Large)</a>
+                </h3>
+                <div class="product-price">
+                    <span class="original-price">95,000 UGX</span>
+                    <span class="sell-price">85,000 UGX</span>
+                </div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span>(89)</span>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToCart(15)">Add to Cart</button>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-img-wrap">
+                <span class="no-img">📦</span>
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">
+                    <a href="product-detail.html?id=16">Baby Girl Floral Dress</a>
+                </h3>
+                <div class="product-price">
+                    <span class="original-price">60,000 UGX</span>
+                    <span class="sell-price">55,000 UGX</span>
+                </div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span>(54)</span>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToCart(16)">Add to Cart</button>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-img-wrap">
+                <span class="no-img">📦</span>
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">
+                    <a href="product-detail.html?id=17">Baby Denim Overall</a>
+                </h3>
+                <div class="product-price">
+                    <span class="original-price">70,000 UGX</span>
+                    <span class="sell-price">65,000 UGX</span>
+                </div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span>(41)</span>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToCart(17)">Add to Cart</button>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-img-wrap">
+                <span class="no-img">📦</span>
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">
+                    <a href="product-detail.html?id=18">Baby Winter Jacket</a>
+                </h3>
+                <div class="product-price">
+                    <span class="original-price">85,000 UGX</span>
+                    <span class="sell-price">75,000 UGX</span>
+                </div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span>(76)</span>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToCart(18)">Add to Cart</button>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-img-wrap">
+                <span class="no-img">📦</span>
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">
+                    <a href="product-detail.html?id=19">Baby Pajama Set (2pcs)</a>
+                </h3>
+                <div class="product-price">
+                    <span class="original-price">45,000 UGX</span>
+                    <span class="sell-price">40,000 UGX</span>
+                </div>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span>(63)</span>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToCart(19)">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Flash Sale ────────────────────────────────────────────────────── -->
+<section class="flash-sale">
+    <h2>Limited Time <span>Flash Sale</span>!</h2>
+    <p>Up to 50% off on selected baby products. Don't miss out!</p>
+    <div class="countdown">
+        <div class="countdown-box">
+            <span class="num">02</span>
+            <span class="lbl">Days</span>
+        </div>
+        <div class="countdown-box">
+            <span class="num">14</span>
+            <span class="lbl">Hours</span>
+        </div>
+        <div class="countdown-box">
+            <span class="num">27</span>
+            <span class="lbl">Mins</span>
+        </div>
+        <div class="countdown-box">
+            <span class="num">45</span>
+            <span class="lbl">Secs</span>
+        </div>
+    </div>
+    <a href="shop.html" class="flash-btn">Shop Flash Sale →</a>
+</section>
+    </main>
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>About BabyBliss</h3>
+                <p>Your one-stop shop for premium baby products. We provide safe, high-quality items for your little ones.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="faqs.html">FAQs</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Return & Refund Policy</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-phone"></i> +256 700 123456</li>
+                    <li><i class="fas fa-envelope"></i> info@babybliss.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <div class="newsletter">
+                    <p>Subscribe for baby care tips and exclusive offers!</p>
+                    <form action="#" method="POST">
+                        <input type="email" name="email" placeholder="Your email address" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2026 BabyBliss. All rights reserved.</p>
+            <div style="margin-top: 10px;">
+                <i class="fab fa-cc-visa" style="font-size: 24px; margin: 0 5px;"></i>
+                <i class="fab fa-cc-mastercard" style="font-size: 24px; margin: 0 5px;"></i>
+                <i class="fab fa-cc-paypal" style="font-size: 24px; margin: 0 5px;"></i>
+                <i class="fas fa-lock" style="font-size: 24px; margin: 0 5px;"></i>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Simple cart functionality using localStorage
+        function addToCart(productId) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let existing = cart.find(item => item.id == productId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({id: productId, quantity: 1});
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            alert('Added to cart!');
+        }
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            let el = document.getElementById('cartCount');
+            if (el) {
+                el.textContent = count;
+                el.style.display = count > 0 ? 'flex' : 'none';
+            }
+        }
+
+        // Initialize cart count on page load
+        updateCartCount();
+    </script>
+</body>
+</html>
